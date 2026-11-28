@@ -8,6 +8,8 @@
   try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { cart = []; }
 
   const S = () => data.settings;
+  const priceText = p => Number(p.price) > 0 ? `${money(p.price)} / ${p.unit || "buc"}` : "preț la cerere";
+  const priceHtml = p => Number(p.price) > 0 ? `${money(p.price)} <small>/ ${esc(p.unit || "buc")}</small>` : `<small>Preț la cerere</small>`;
   const money = n => `${Number(n || 0).toLocaleString("ro-RO", { maximumFractionDigits: 2 })} ${S().currency || "lei"}`;
   const catName = id => (data.categories.find(c => c.id === id) || {}).name || "";
   const waNumber = () => String(S().whatsapp || S().phone || "").replace(/\D/g, "").replace(/^0/, "40");
@@ -95,7 +97,7 @@
           <span class="cat-name">${esc(catName(p.categoryId))}</span>
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.description || "")}</p>
-          <div class="price">${money(p.price)} <small>/ ${esc(p.unit || "buc")}</small></div>
+          <div class="price">${priceHtml(p)}</div>
           <div class="product-actions">
             ${out ? `<a class="btn btn-ghost btn-sm" href="${waLink(`Bună ziua, mă interesează „${p.name}”. Când va fi din nou disponibil?`)}" target="_blank" rel="noopener">Întreabă</a>` :
               `<button class="btn ${reserve ? "btn-accent" : "btn-primary"} btn-sm" data-add="${esc(p.id)}">${reserve ? "Rezervă" : "Adaugă în coș"}</button>`}
@@ -115,10 +117,11 @@
         <span class="cat-name muted">${esc(catName(p.categoryId))}</span>
         <h2>${esc(p.name)}</h2>
         <div class="pd-meta">${p.breed ? `<span>Rasa: ${esc(p.breed)}</span>` : ""}<span>${esc(p.stock || "disponibil")}</span></div>
-        <div class="price">${money(p.price)} <small>/ ${esc(p.unit || "buc")}</small></div>
+        <div class="price">${priceHtml(p)}</div>
         <p>${esc(p.description || "")}</p>
+        ${/^\d{6,25}$/.test(String(p.video || "")) ? `<div class="pd-video"><iframe src="https://www.tiktok.com/player/v1/${esc(p.video)}?rel=0&music_info=0&description=0" title="${esc(p.name)}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>` : ""}
         ${out ? "" : `<button class="btn ${p.stock === "la comandă" ? "btn-accent" : "btn-primary"}" data-add="${esc(p.id)}">${p.stock === "la comandă" ? "Rezervă" : "Adaugă în coș"}</button>`}
-        <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(`Bună ziua, mă interesează „${p.name}” (${money(p.price)} / ${p.unit || "buc"}). `)}">Întreabă pe WhatsApp</a>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(`Bună ziua, mă interesează „${p.name}” (${priceText(p)}). `)}">Întreabă pe WhatsApp</a>
         <a class="btn btn-ghost" href="${telHref()}">Sună</a>
       </div></div>`;
     open("#modal");
@@ -142,7 +145,7 @@
     $("#cart-count").textContent = lines.reduce((a, c) => a + c.qty, 0);
     $("#cart-empty").hidden = lines.length > 0;
     $("#order-form").hidden = lines.length === 0;
-    $("#cart-items").innerHTML = lines.map(({ p, qty }) => `<div class="cart-item"><img src="${esc((p.images || [])[0] || "")}" alt=""><div><strong>${esc(p.name)}</strong><small>${money(p.price)} / ${esc(p.unit || "buc")}</small></div><div class="qty"><button data-dec="${esc(p.id)}" aria-label="Minus">−</button><span>${qty}</span><button data-inc="${esc(p.id)}" aria-label="Plus">+</button></div></div>`).join("");
+    $("#cart-items").innerHTML = lines.map(({ p, qty }) => `<div class="cart-item"><img src="${esc((p.images || [])[0] || "")}" alt=""><div><strong>${esc(p.name)}</strong><small>${esc(priceText(p))}</small></div><div class="qty"><button data-dec="${esc(p.id)}" aria-label="Minus">−</button><span>${qty}</span><button data-inc="${esc(p.id)}" aria-label="Plus">+</button></div></div>`).join("");
     $("#cart-total").textContent = money(lines.reduce((a, c) => a + c.qty * Number(c.p.price || 0), 0));
     if (lines.some(l => l.p.stock === "la comandă")) $("#order-form [name=type]").value = "Rezervare";
   }
@@ -152,7 +155,7 @@
     const total = lines.reduce((a, c) => a + c.qty * Number(c.p.price || 0), 0);
     return [
       `Bună ziua! ${f.type.value} de pe site-ul ${S().name}:`, "",
-      ...lines.map(l => `• ${l.p.name} × ${l.qty} (${l.p.unit || "buc"}) = ${money(l.qty * Number(l.p.price || 0))}`), "",
+      ...lines.map(l => `• ${l.p.name} × ${l.qty} (${l.p.unit || "buc"}) = ${Number(l.p.price) > 0 ? money(l.qty * Number(l.p.price)) : "preț la cerere"}`), "",
       `Total estimat: ${money(total)}`,
       `Nume: ${f.name.value}`, `Telefon: ${f.phone.value}`,
       f.date.value ? `Data dorită: ${new Date(f.date.value).toLocaleDateString("ro-RO")}` : "",

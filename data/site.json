@@ -52,6 +52,74 @@
   ],
   "products": [
     {
+      "id": "tt-7712137288288914710",
+      "name": "Ouă de incubat Brahma – rezervări",
+      "categoryId": "oua-incubat",
+      "breed": "Brahma",
+      "price": 0,
+      "unit": "buc",
+      "description": "Rezervări deschise pentru ouă de incubat din varietățile: Brahma Potârnichiu pe negru, Brahma Columbia Galben-Negru, Brahma Pitic Potârnichiu pe negru, Brahma Pitic Potârnichiu pe albastru și Brahma Pitic HI (herminat închis). Reproducători selecționați, talie mare și pitic.",
+      "images": [
+        "images/uploads/tt-7712137288288914710-1.jpg"
+      ],
+      "stock": "la comandă",
+      "featured": true,
+      "hidden": false,
+      "tiktok": "7712137288288914710"
+    },
+    {
+      "id": "tt-7708303057813081366",
+      "name": "Puicuță Brahma Potârnichiu, 7 luni",
+      "categoryId": "pasari-mature",
+      "breed": "Brahma",
+      "price": 0,
+      "unit": "buc",
+      "description": "Puicuță Brahma Potârnichiu de 7 luni. Schemă completă de vaccinuri, la zi, deparazitată cu Exolt.",
+      "images": [
+        "images/uploads/tt-7708303057813081366-2.jpg",
+        "images/uploads/tt-7708303057813081366-1.jpg"
+      ],
+      "stock": "disponibil",
+      "featured": false,
+      "hidden": false,
+      "tiktok": "7708303057813081366"
+    },
+    {
+      "id": "tt-7707209381271604502",
+      "name": "Ouă de incubat Brahma Pitic Herminat închis",
+      "categoryId": "oua-incubat",
+      "breed": "Brahma pitic",
+      "price": 0,
+      "unit": "buc",
+      "description": "Brahma pitic – herminat închis (Columbia cu benzi argintii). A început ouatul: în curând ouă fertile disponibile pentru rezervare.",
+      "images": [
+        "images/uploads/tt-7707209381271604502-1.jpg",
+        "images/uploads/tt-7707209381271604502-2.jpg"
+      ],
+      "stock": "la comandă",
+      "featured": false,
+      "hidden": false,
+      "tiktok": "7707209381271604502"
+    },
+    {
+      "id": "tt-7704999242938469654",
+      "name": "Familie Brahma Potârnichiu 1+2, 6 luni",
+      "categoryId": "pasari-mature",
+      "breed": "Brahma",
+      "price": 0,
+      "unit": "familie",
+      "description": "Familie de găini Brahma Potârnichiu formată din 1 cocoș și 2 puicuțe, în vârstă de 6 luni.",
+      "images": [
+        "images/uploads/tt-7704999242938469654-1.jpg",
+        "images/uploads/tt-7704999242938469654-2.jpg",
+        "images/uploads/tt-7704999242938469654-3.jpg"
+      ],
+      "stock": "disponibil",
+      "featured": false,
+      "hidden": false,
+      "tiktok": "7704999242938469654"
+    },
+    {
       "id": "p1",
       "name": "Ouă de incubat Marans negru-aramiu",
       "categoryId": "oua-incubat",

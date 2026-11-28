@@ -102,7 +102,7 @@
     const list = data.products.map((p, i) => ({ p, i })).filter(({ p }) => (!cat || p.categoryId === cat) && (!q || `${p.name} ${p.breed}`.toLowerCase().includes(q)));
     $("#p-list").innerHTML = list.length ? list.map(({ p, i }) => `<div class="a-item">
       <img src="${esc(src((p.images || [])[0] || "images/eggs-table.svg"))}" alt="">
-      <div><strong>${esc(p.name)}</strong><small>${esc(catName(p.categoryId))} · ${esc(p.price)} ${esc(data.settings.currency || "lei")} / ${esc(p.unit || "buc")}</small>
+      <div><strong>${esc(p.name)}</strong><small>${esc(catName(p.categoryId))} · ${Number(p.price) > 0 ? `${esc(p.price)} ${esc(data.settings.currency || "lei")} / ${esc(p.unit || "buc")}` : "preț la cerere"}</small>
         <span class="tag ${p.stock === "epuizat" ? "x" : p.stock === "la comandă" ? "o" : ""}">${esc(p.stock || "disponibil")}</span>${p.featured ? `<span class="tag">recomandat</span>` : ""}${p.hidden ? `<span class="tag h">ascuns</span>` : ""}</div>
       <div class="a-acts">
         <button class="ib" data-pmove="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Mută sus">↑</button>
