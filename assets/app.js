@@ -43,11 +43,11 @@
     $("#hero-title").textContent = s.heroTitle || s.name;
     $("#hero-text").textContent = s.heroText || "";
     $("#hero-eyebrow").textContent = s.address || "";
-    $("#hero-img").src = s.heroImage || "images/hen-orpington.svg";
+    $("#hero-img").src = s.heroImage || "images/photos/hero.jpg";
     $("#hero-img").alt = s.name;
     $("#about-title").textContent = s.aboutTitle || "Despre noi";
     $("#about-text").innerHTML = String(s.aboutText || "").split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
-    $("#about-img").src = s.aboutImage || "images/hen-brahma.svg";
+    $("#about-img").src = s.aboutImage || "images/photos/despre.jpg";
     $("#about-img").alt = s.aboutTitle || "";
     $("#order-note").textContent = s.orderNote || "";
     $("#foot-name").textContent = s.name;
