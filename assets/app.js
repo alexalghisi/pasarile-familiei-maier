@@ -8,6 +8,8 @@
   try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { cart = []; }
 
   const S = () => data.settings;
+  const ttDate = p => { try { return /^\d{15,22}$/.test(String(p.tiktok || "")) ? new Date(Number(BigInt(p.tiktok) >> 32n) * 1000).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) : ""; } catch { return ""; } };
+  const postedHtml = p => { const d = ttDate(p); return d ? `<span class="posted">Postat pe TikTok: ${esc(d)}</span>` : ""; };
   const priceText = p => Number(p.price) > 0 ? `${money(p.price)} / ${p.unit || "buc"}` : "preț la cerere";
   const priceHtml = p => Number(p.price) > 0 ? `${money(p.price)} <small>/ ${esc(p.unit || "buc")}</small>` : `<small>Preț la cerere</small>`;
   const money = n => `${Number(n || 0).toLocaleString("ro-RO", { maximumFractionDigits: 2 })} ${S().currency || "lei"}`;
@@ -94,7 +96,7 @@
       return `<article class="card product">
         <button class="product-img" data-open="${esc(p.id)}" aria-label="${esc(p.name)}"><img src="${esc((p.images || [])[0] || "images/eggs-table.svg")}" alt="${esc(p.name)}" loading="lazy">${stockBadge(p)}${p.featured ? `<span class="badge feat">Recomandat</span>` : ""}</button>
         <div class="product-body">
-          <span class="cat-name">${esc(catName(p.categoryId))}</span>
+          <span class="cat-name">${esc(catName(p.categoryId))}</span>${postedHtml(p)}
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.description || "")}</p>
           <div class="price">${priceHtml(p)}</div>
@@ -114,7 +116,7 @@
     $("#modal-body").innerHTML = `<div class="pd">
       <div class="pd-gallery"><img id="pd-main" src="${esc(imgs[0])}" alt="${esc(p.name)}">${imgs.length > 1 ? `<div class="pd-thumbs">${imgs.map((src, i) => `<img src="${esc(src)}" data-src="${esc(src)}" class="${i ? "" : "on"}" alt="">`).join("")}</div>` : ""}</div>
       <div class="pd-info">
-        <span class="cat-name muted">${esc(catName(p.categoryId))}</span>
+        <span class="cat-name muted">${esc(catName(p.categoryId))}</span>${postedHtml(p)}
         <h2>${esc(p.name)}</h2>
         <div class="pd-meta">${p.breed ? `<span>Rasa: ${esc(p.breed)}</span>` : ""}<span>${esc(p.stock || "disponibil")}</span></div>
         <div class="price">${priceHtml(p)}</div>

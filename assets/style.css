@@ -178,3 +178,5 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
   .pd-info{padding:20px}
 }
 @media (max-width:360px){.grid{grid-template-columns:1fr}.product-body p{display:-webkit-box}}
+
+.posted{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}

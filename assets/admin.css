@@ -76,3 +76,13 @@
   .savebar span{flex:1;font-size:.82rem}
   .a-top .btn-sm{padding:6px 10px;font-size:.82rem;min-height:36px}
 }
+
+.tt-sync{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.tt-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tt-pct{font-weight:800;color:var(--primary)}
+.tt-bar{height:10px;border-radius:99px;background:#ece6d8;overflow:hidden;margin:8px 0 6px}
+.tt-bar i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .5s}
+.tt-sync.run .tt-bar i{background:var(--accent)}
+.tt-sync.err .tt-bar i{background:#b3261e}
+.tt-sync small{color:var(--muted);line-height:1.4;display:block}
+.tt-posted{display:block}

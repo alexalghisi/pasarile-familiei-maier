@@ -96,13 +96,30 @@
     } finally { btn.textContent = old; btn.disabled = false; }
   }
 
+  const ttDate = p => { try { return /^\d{15,22}$/.test(String(p.tiktok || "")) ? new Date(Number(BigInt(p.tiktok) >> 32n) * 1000).toLocaleDateString("ro-RO", { day: "numeric", month: "short", year: "numeric" }) : ""; } catch { return ""; } };
+
+  async function loadSync() {
+    const box = $("#tt-sync"); if (!box) return;
+    try {
+      const r = await fetch(`data/tiktok-sync.json?t=${Date.now()}`, { cache: "no-store" }); if (!r.ok) throw 0;
+      const s = await r.json(), total = Number(s.total) || 0, checked = Math.min(Number(s.checked) || 0, total);
+      const pct = total ? Math.round(checked / total * 100) : 0, running = s.status === "running", failed = s.status === "error";
+      const when = s.updatedAt ? new Date(s.updatedAt).toLocaleString("ro-RO", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+      box.className = `tt-sync${running ? " run" : ""}${failed ? " err" : ""}`;
+      box.innerHTML = `<div class="tt-head"><strong>Conținut TikTok @${esc(s.account || "")}</strong><span class="tt-pct">${pct}%</span></div>
+        <div class="tt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+        <small>${running ? "Se încarcă acum · " : failed ? "Ultima încărcare a eșuat · " : ""}${checked} din ${total} postări verificate · ${Number(s.imported) || 0} produse preluate · ${Number(s.skipped) || 0} sărite (nu sunt de vânzare)${when ? ` · actualizat ${esc(when)}` : ""}${s.message ? `<br>${esc(s.message)}` : ""}</small>`;
+      box.hidden = false;
+    } catch { box.hidden = true; }
+  }
+
   function renderProducts() {
     const q = $("#p-search").value.trim().toLowerCase(), cat = $("#p-filter").value;
     const catName = id => (data.categories.find(c => c.id === id) || {}).name || "Fără categorie";
     const list = data.products.map((p, i) => ({ p, i })).filter(({ p }) => (!cat || p.categoryId === cat) && (!q || `${p.name} ${p.breed}`.toLowerCase().includes(q)));
     $("#p-list").innerHTML = list.length ? list.map(({ p, i }) => `<div class="a-item">
       <img src="${esc(src((p.images || [])[0] || "images/eggs-table.svg"))}" alt="">
-      <div><strong>${esc(p.name)}</strong><small>${esc(catName(p.categoryId))} · ${Number(p.price) > 0 ? `${esc(p.price)} ${esc(data.settings.currency || "lei")} / ${esc(p.unit || "buc")}` : "preț la cerere"}</small>
+      <div><strong>${esc(p.name)}</strong>${ttDate(p) ? `<small class="tt-posted">Postat pe TikTok: ${esc(ttDate(p))}</small>` : ""}<small>${esc(catName(p.categoryId))} · ${Number(p.price) > 0 ? `${esc(p.price)} ${esc(data.settings.currency || "lei")} / ${esc(p.unit || "buc")}` : "preț la cerere"}</small>
         <span class="tag ${p.stock === "epuizat" ? "x" : p.stock === "la comandă" ? "o" : ""}">${esc(p.stock || "disponibil")}</span>${p.featured ? `<span class="tag">recomandat</span>` : ""}${p.hidden ? `<span class="tag h">ascuns</span>` : ""}</div>
       <div class="a-acts">
         <button class="ib" data-pmove="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Mută sus">↑</button>
@@ -330,6 +347,7 @@
   function start() {
     $("#login").hidden = true; $("#app").hidden = false;
     renderFilter(); renderProducts(); renderCategories(); renderTexts(); renderLook(); setDirty(false);
+    loadSync(); clearInterval(start.t); start.t = setInterval(loadSync, 20000);
   }
 
   async function init() {
