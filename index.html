@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Păsările Familiei Maier · Găini de rasă, ouă de incubat, pui · Gilău, Cluj</title>
+<meta name="description" content="Crescătorie de găini de rasă în Gilău, Cluj: ouă pentru incubat, pui, ouă de consum și păsări mature. Rezervări și comenzi online, telefon sau WhatsApp.">
+<meta name="theme-color" content="#2f5d3a">
+<meta property="og:title" content="Păsările Familiei Maier">
+<meta property="og:description" content="Găini de rasă, ouă de incubat, pui și ouă de consum · Gilău, Cluj">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/hen-orpington.svg">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="announce" id="announce" hidden></div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="#" class="brand" id="brand"><span class="brand-mark" id="brand-mark"></span><span class="brand-text"><strong id="brand-name">Păsările Familiei Maier</strong><small id="brand-tag"></small></span></a>
+    <nav class="nav" id="nav">
+      <a href="#produse">Produse</a>
+      <a href="#despre">Despre noi</a>
+      <a href="#comanda">Cum comand</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cart-open" aria-label="Coșul meu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.5" fill="currentColor"/><circle cx="17" cy="20.5" r="1.5" fill="currentColor"/></svg><span class="cart-count" id="cart-count">0</span></button>
+    <button class="menu-btn" id="menu-btn" aria-label="Meniu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-eyebrow">Gilău, Cluj</p>
+        <h1 id="hero-title"></h1>
+        <p class="lead" id="hero-text"></p>
+        <div class="hero-cta">
+          <a href="#produse" class="btn btn-primary">Vezi produsele</a>
+          <a href="#" class="btn btn-ghost" id="hero-wa">Scrie-ne pe WhatsApp</a>
+        </div>
+        <ul class="hero-points">
+          <li>Rase pure, selectate</li>
+          <li>Crescute liber</li>
+          <li>Vânzare directă</li>
+        </ul>
+      </div>
+      <div class="hero-art"><img id="hero-img" alt="" width="480" height="480"></div>
+    </div>
+  </section>
+
+  <section class="cats wrap" aria-label="Categorii">
+    <div class="cat-grid" id="cat-grid"></div>
+  </section>
+
+  <section id="produse" class="section wrap">
+    <div class="section-head">
+      <h2>Produsele noastre</h2>
+      <div class="search"><input id="search" type="search" placeholder="Caută rasă sau produs…" aria-label="Caută"></div>
+    </div>
+    <div class="chips" id="chips" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nu am găsit produse. Scrieți-ne și vă spunem ce avem disponibil.</p>
+  </section>
+
+  <section id="despre" class="section about">
+    <div class="wrap about-in">
+      <div class="about-art"><img id="about-img" alt="" width="480" height="480" loading="lazy"></div>
+      <div>
+        <h2 id="about-title"></h2>
+        <div id="about-text" class="prose"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comanda" class="section wrap">
+    <h2>Cum comandați</h2>
+    <ol class="steps">
+      <li><strong>Alegeți produsele</strong><span>Adăugați în coș ce vă interesează: ouă, pui sau păsări.</span></li>
+      <li><strong>Trimiteți comanda sau rezervarea</strong><span>Pe WhatsApp, e-mail sau telefonic, cu data dorită.</span></li>
+      <li><strong>Confirmăm și ridicați</strong><span id="order-note"></span></li>
+    </ol>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2>Contact</h2>
+        <ul class="contact-list" id="contact-list"></ul>
+      </div>
+      <form class="card form" id="contact-form">
+        <h3>Trimiteți-ne un mesaj</h3>
+        <label>Nume<input name="name" required autocomplete="name"></label>
+        <label>Telefon<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Mesaj<textarea name="message" rows="4" required placeholder="Ex.: Aș dori 20 de ouă Marans pentru incubat în martie."></textarea></label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" data-via="wa">Trimite pe WhatsApp</button>
+          <button class="btn btn-ghost" type="submit" data-via="mail" id="contact-mail">Trimite pe e-mail</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>© <span id="year"></span> <span id="foot-name"></span></p>
+    <p><a href="admin.html" class="muted">Administrare</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" id="wa-float" href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.5z"/></svg></a>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-label="Coșul meu">
+    <div class="drawer-head"><h3>Comanda / rezervarea mea</h3><button class="x" data-close aria-label="Închide">×</button></div>
+    <div class="drawer-body">
+      <div id="cart-items"></div>
+      <p class="empty" id="cart-empty">Coșul este gol.</p>
+      <form id="order-form" class="form">
+        <div class="total"><span>Total estimat</span><strong id="cart-total">0 lei</strong></div>
+        <label>Nume<input name="name" required autocomplete="name"></label>
+        <label>Telefon<input name="phone" type="tel" required autocomplete="tel"></label>
+        <div class="row2">
+          <label>Tip<select name="type"><option>Cumpărare</option><option>Rezervare</option></select></label>
+          <label>Data dorită<input name="date" type="date"></label>
+        </div>
+        <label>Ridicare / livrare<select name="delivery"><option>Ridic personal</option><option>Livrare (de stabilit)</option></select></label>
+        <label>Observații<textarea name="notes" rows="2"></textarea></label>
+        <button class="btn btn-primary btn-block" type="submit" data-via="wa">Trimite comanda pe WhatsApp</button>
+        <button class="btn btn-ghost btn-block" type="submit" data-via="mail" id="order-mail">Trimite pe e-mail</button>
+        <a class="btn btn-ghost btn-block" id="order-call" href="#">Sună acum</a>
+      </form>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="modal-panel" role="dialog">
+    <button class="x" data-close aria-label="Închide">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

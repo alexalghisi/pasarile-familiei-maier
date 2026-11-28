@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "name": "Păsările Familiei Maier",
+    "tagline": "Crescătorie de găini de rasă · Gilău, Cluj",
+    "announcement": "Rezervări deschise pentru ouă de incubat și pui de primăvară",
+    "heroTitle": "Găini de rasă crescute cu grijă, în familie",
+    "heroText": "Ouă pentru incubat, pui sănătoși, ouă proaspete de consum și păsări mature din rase alese. Crescute liber, hrănite natural, vândute direct de la noi.",
+    "heroImage": "images/hen-orpington.svg",
+    "logo": "",
+    "aboutTitle": "Despre noi",
+    "aboutText": "Suntem o familie din Gilău care crește găini de rasă din pasiune. Păsările noastre au curte largă, hrană naturală și îngrijire zilnică. Selectăm cu atenție reproducătorii, pentru ouă cu fertilitate bună și pui viguroși.\n\nPuteți veni să vedeți păsările pe loc, cu programare.",
+    "aboutImage": "images/hen-brahma.svg",
+    "orderNote": "Comanda se confirmă telefonic sau pe WhatsApp. Plata la ridicare, cash sau transfer.",
+    "phone": "0758 639 799",
+    "whatsapp": "40758639799",
+    "email": "",
+    "address": "Gilău, jud. Cluj",
+    "hours": "Luni – Sâmbătă, 9:00 – 19:00 (cu programare)",
+    "facebook": "",
+    "currency": "lei",
+    "fontHeading": "Fraunces",
+    "fontBody": "Nunito Sans",
+    "colorPrimary": "#2f5d3a",
+    "colorAccent": "#d9822b",
+    "colorBg": "#fbf7ef"
+  },
+  "categories": [
+    { "id": "oua-incubat", "name": "Ouă pentru incubat", "description": "Ouă fecundate de la reproducători selectați", "image": "images/eggs-incubation.svg" },
+    { "id": "pui", "name": "Pui", "description": "Pui de o zi și pui crescuți, vaccinați", "image": "images/chicks-yellow.svg" },
+    { "id": "oua-consum", "name": "Ouă de consum", "description": "Ouă proaspete de țară, zilnic", "image": "images/eggs-table.svg" },
+    { "id": "pasari-mature", "name": "Păsări mature", "description": "Găini ouătoare și cocoși de rasă", "image": "images/hen-sussex.svg" }
+  ],
+  "products": [
+    { "id": "p1", "name": "Ouă de incubat Marans negru-aramiu", "categoryId": "oua-incubat", "breed": "Marans", "price": 8, "unit": "buc", "description": "Ouă ciocolatii, de la reproducători selectați pentru culoarea cojii. Fertilitate verificată.", "images": ["images/eggs-maran.svg"], "stock": "disponibil", "featured": true },
+    { "id": "p2", "name": "Ouă de incubat Brahma", "categoryId": "oua-incubat", "breed": "Brahma", "price": 6, "unit": "buc", "description": "Ouă de la găini Brahma columbian și albastru, rasă liniștită și impunătoare.", "images": ["images/eggs-incubation.svg"], "stock": "la comandă", "featured": false },
+    { "id": "p3", "name": "Ouă de incubat Araucana (albastre)", "categoryId": "oua-incubat", "breed": "Araucana", "price": 7, "unit": "buc", "description": "Ouă cu coajă albastru-verzuie, foarte căutate.", "images": ["images/eggs-blue.svg"], "stock": "la comandă", "featured": false },
+    { "id": "p4", "name": "Pui de o zi Orpington", "categoryId": "pui", "breed": "Orpington", "price": 20, "unit": "buc", "description": "Pui viguroși, eclozați la noi. Rezervați din timp pentru lunile de primăvară.", "images": ["images/chicks-yellow.svg"], "stock": "la comandă", "featured": true },
+    { "id": "p5", "name": "Pui crescuți 4 săptămâni (rase mixte)", "categoryId": "pui", "breed": "Mix", "price": 35, "unit": "buc", "description": "Pui vaccinați, obișnuiți cu hrana, gata pentru curte.", "images": ["images/chicks-mixed.svg"], "stock": "disponibil", "featured": false },
+    { "id": "p6", "name": "Ouă de țară (10 buc)", "categoryId": "oua-consum", "breed": "", "price": 15, "unit": "10 buc", "description": "Ouă proaspete de la găini crescute liber, cu gălbenuș intens.", "images": ["images/eggs-table.svg"], "stock": "disponibil", "featured": true },
+    { "id": "p7", "name": "Ouă de țară (30 buc)", "categoryId": "oua-consum", "breed": "", "price": 42, "unit": "cofraj", "description": "Cofraj de 30 de ouă proaspete, la preț avantajos.", "images": ["images/eggs-table.svg"], "stock": "disponibil", "featured": false },
+    { "id": "p8", "name": "Găină Brahma", "categoryId": "pasari-mature", "breed": "Brahma", "price": 150, "unit": "buc", "description": "Găină matură, blândă, cu picioare înfulate. Ideală pentru curte și expoziție.", "images": ["images/hen-brahma.svg"], "stock": "disponibil", "featured": true },
+    { "id": "p9", "name": "Găină Australorp neagră", "categoryId": "pasari-mature", "breed": "Australorp", "price": 90, "unit": "buc", "description": "Ouătoare foarte bună, penaj negru cu reflexe verzi.", "images": ["images/hen-australorp.svg"], "stock": "disponibil", "featured": false },
+    { "id": "p10", "name": "Găină Sussex", "categoryId": "pasari-mature", "breed": "Sussex", "price": 100, "unit": "buc", "description": "Rasă rustică, rezistentă, ouătoare constantă.", "images": ["images/hen-sussex.svg"], "stock": "la comandă", "featured": false },
+    { "id": "p11", "name": "Găină Mătăsoasă (Silkie)", "categoryId": "pasari-mature", "breed": "Silkie", "price": 120, "unit": "buc", "description": "Penaj pufos ca mătasea, foarte blândă, cloșcă excelentă.", "images": ["images/hen-silkie.svg"], "stock": "epuizat", "featured": false },
+    { "id": "p12", "name": "Cocoș Marans", "categoryId": "pasari-mature", "breed": "Marans", "price": 130, "unit": "buc", "description": "Cocoș reproducător, linie cu ouă foarte închise la culoare.", "images": ["images/hen-maran.svg"], "stock": "disponibil", "featured": false }
+  ]
+}

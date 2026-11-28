@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Administrare · Păsările Familiei Maier</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="admin">
+<section id="login" class="login">
+  <form class="card login-card" id="login-form">
+    <img src="images/favicon.svg" alt="" width="56" height="56">
+    <h1>Administrare site</h1>
+    <p class="muted">Introduceți cheia de acces (token GitHub) primită. O introduceți o singură dată pe fiecare telefon sau calculator.</p>
+    <label>Cheie de acces<input name="token" type="password" required autocomplete="current-password" placeholder="github_pat_…"></label>
+    <details><summary>Avansat</summary><label>Depozit<input name="repo" value="alexalghisi/pasarile-familiei-maier"></label></details>
+    <label class="check"><input type="checkbox" name="remember" checked> Ține-mă minte pe acest dispozitiv</label>
+    <button class="btn btn-primary btn-block" type="submit">Intră</button>
+    <p class="err" id="login-err" hidden></p>
+    <a href="./" class="muted small">← Înapoi la site</a>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="a-top">
+    <div class="a-top-in">
+      <strong class="a-title">Administrare</strong>
+      <a class="btn btn-ghost btn-sm" href="./" target="_blank" rel="noopener">Vezi site-ul</a>
+      <button class="btn btn-ghost btn-sm" id="logout">Ieșire</button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="produse" class="on">Produse</button>
+      <button data-tab="categorii">Categorii</button>
+      <button data-tab="texte">Texte &amp; contact</button>
+      <button data-tab="aspect">Aspect</button>
+    </nav>
+  </header>
+
+  <main class="a-main">
+    <section data-pane="produse">
+      <div class="pane-head">
+        <input id="p-search" type="search" placeholder="Caută produs…">
+        <select id="p-filter"></select>
+        <button class="btn btn-primary" id="p-add">+ Produs nou</button>
+      </div>
+      <div id="p-list" class="a-list"></div>
+    </section>
+
+    <section data-pane="categorii" hidden>
+      <div class="pane-head"><p class="muted">Ordinea de aici este ordinea de pe site.</p><button class="btn btn-primary" id="c-add">+ Categorie nouă</button></div>
+      <div id="c-list" class="a-list"></div>
+    </section>
+
+    <section data-pane="texte" hidden>
+      <form id="s-texts" class="card a-form"></form>
+    </section>
+
+    <section data-pane="aspect" hidden>
+      <form id="s-look" class="card a-form"></form>
+    </section>
+  </main>
+
+  <div class="savebar" id="savebar">
+    <span id="save-state">Toate modificările sunt salvate</span>
+    <button class="btn btn-accent" id="save">Publică modificările</button>
+  </div>
+</div>
+
+<div class="modal" id="edit" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="modal-panel a-edit">
+    <button class="x" data-close aria-label="Închide">×</button>
+    <form id="edit-form" class="a-form"></form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/admin.js"></script>
+</body>
+</html>
