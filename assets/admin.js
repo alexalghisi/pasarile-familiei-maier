@@ -27,7 +27,7 @@
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
 
   async function gh(path, opts = {}) {
-    const r = await fetch(`https://api.github.com/repos/${auth.repo}/${path}`, {
+    const r = await fetch(`https://api.github.com/repos/${auth.repo}${path ? "/" + path : ""}`, {
       ...opts,
       headers: { Authorization: `Bearer ${auth.token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.body ? { "Content-Type": "application/json" } : {}) },
       cache: "no-store"
